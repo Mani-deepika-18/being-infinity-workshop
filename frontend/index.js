@@ -29,14 +29,33 @@ function randomUser(){
         })
     .then(function(data){
         var userImage = document.getElementById("image");
-    var userName = document.getElementById("name");
-    var userGender = document.getElementById("gender");
+        var userName = document.getElementById("name");
+        var userGender = document.getElementById("gender");
 
-    userImage.src = data.results[0].picture.large;
-    userName.innerHTML = data.results[0].name.first+" "+data.results[0].name.last;
-    userGender.innerHTML = data.results[0].gender;
+        userImage.src = data.results[0].picture.large;
+        userName.innerHTML = data.results[0].name.first+" "+data.results[0].name.last;
+        userGender.innerHTML = data.results[0].gender;
     })
     .catch(function(err){
         console.log(err);
     })
+}
+    function myrandomuser(){
+    fetch("/api/users/randomuser")
+    .then(function(res){
+        return res.json();
+        })
+    .then(function(data){
+        var userImage = document.getElementById("image");
+        var userName = document.getElementById("name");
+        var userGender = document.getElementById("gender");
+
+        userImage.src = data.image;
+        userName.innerHTML = data.name;
+        userGender.innerHTML = data.gender;
+    })
+    .catch(function(err){
+        console.log(err);
+    })
+
 }
